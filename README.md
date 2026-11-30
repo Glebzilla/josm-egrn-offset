@@ -60,7 +60,7 @@
 Нужен JDK 17 и `josm-latest.jar`:
 
 ```powershell
-.\build.ps1 -JosmJar "C:\Users\gleb\Downloads\josm-latest.jar"
+.\build.ps1 -JosmJar "C:\path\to\josm-latest.jar"
 .\install.ps1
 ```
 

@@ -1,8 +1,11 @@
-param(
-    [string]$JosmJar = "$env:USERPROFILE\Downloads\josm-latest.jar"
+﻿param(
+    [string]$JosmJar = $env:JOSM_JAR
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $JosmJar) {
+    throw 'Укажите путь к josm-latest.jar: .\build.ps1 -JosmJar "C:\path\to\josm-latest.jar"'
+}
 if (-not (Test-Path $JosmJar)) {
     throw "Не найден JOSM jar: $JosmJar"
 }

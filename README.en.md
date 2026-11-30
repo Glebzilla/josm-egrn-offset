@@ -59,7 +59,7 @@ save the session (`.jos`) after adjusting; otherwise run the action again.
 JDK 17 and `josm-latest.jar` are required:
 
 ```powershell
-.\build.ps1 -JosmJar "C:\Users\gleb\Downloads\josm-latest.jar"
+.\build.ps1 -JosmJar "C:\path\to\josm-latest.jar"
 .\install.ps1
 ```
 

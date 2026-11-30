@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $jar = Join-Path $PSScriptRoot 'egrn-offset.jar'
 if (-not (Test-Path $jar)) {
