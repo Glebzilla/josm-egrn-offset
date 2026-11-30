@@ -129,7 +129,7 @@ public final class EgrnOffsetDialog extends JDialog {
         JPanel south = new JPanel(new BorderLayout());
         south.add(buttons, BorderLayout.NORTH);
         JLabel link = githubLink("https://github.com/Glebzilla/josm-egrn-offset",
-                "github.com/Glebzilla/josm-egrn-offset");
+                "<html>github.com/Glebzilla/<br>josm-egrn-offset</html>");
         link.setBorder(BorderFactory.createEmptyBorder(4, 0, 0, 0));
         south.add(link, BorderLayout.SOUTH);
         content.add(south, BorderLayout.SOUTH);
