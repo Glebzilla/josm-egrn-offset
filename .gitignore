@@ -1,0 +1,5 @@
+build/
+*.jar
+docs/demo.mp4
+*.zip
+
