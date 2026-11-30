@@ -125,12 +125,40 @@ public final class EgrnOffsetDialog extends JDialog {
         buttons.add(move);
         buttons.add(apply);
         buttons.add(cancel);
-        content.add(buttons, BorderLayout.SOUTH);
+
+        JPanel south = new JPanel(new BorderLayout());
+        south.add(buttons, BorderLayout.NORTH);
+        JLabel link = githubLink("https://github.com/Glebzilla/josm-egrn-offset",
+                "github.com/Glebzilla/josm-egrn-offset");
+        link.setBorder(BorderFactory.createEmptyBorder(4, 0, 0, 0));
+        south.add(link, BorderLayout.SOUTH);
+        content.add(south, BorderLayout.SOUTH);
 
         setContentPane(content);
         pack();
         setLocationRelativeTo(owner);
         loadSource();
+    }
+
+    /** Маленькая ссылка на проект внизу диалога. */
+    private static JLabel githubLink(String url, String text) {
+        JLabel link = new JLabel(text);
+        link.setFont(link.getFont().deriveFont(10f));
+        link.setForeground(new java.awt.Color(0x77, 0x77, 0x77));
+        link.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        link.setToolTipText(url);
+        link.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                String error = org.openstreetmap.josm.tools.OpenBrowser.displayUrl(url);
+                if (error != null) {
+                    JOptionPane.showMessageDialog(link,
+                            "Не удалось открыть браузер: " + error,
+                            "egrn-offset", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
+        return link;
     }
 
     private void loadSource() {
